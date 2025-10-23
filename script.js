@@ -12,15 +12,20 @@
  *********************************************************************************************************/
 
 if (sessionStorage.length > 0) {
-    alert(`Bien venido ${sessionStorage.getItem('nombre')}`);
+    alert(`Bien venido ${sessionStorage.getItem('nombrePractica')}`);
 }
 
-let nombre = prompt('nombre usuario');
+//let nombre = prompt('nombre usuario');
+function guardar() {
+    let nombre = document.getElementById('nombre').value;
 
-sessionStorage.setItem('nombre', nombre);
+    console.log(nombre);
+    sessionStorage.setItem('nombrePractica', nombre);
+}
+
 
 
 function cerrarSesion() { //la funcion se llama desde el onclick del boton
-    sessionStorage.removeItem('nombre');
+    sessionStorage.removeItem('nombrePractica');
     sessionStorage.clear();
 }
